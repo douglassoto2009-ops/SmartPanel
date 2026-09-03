@@ -404,6 +404,113 @@
     }
   }
 
+  /* ===== Sección Preguntas Frecuentes (FAQ) ===== */
+  .faq-section {
+    background-color: var(--card);
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    padding: 60px 0;
+  }
+  .faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .faq-toggle-btn-wrap {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .faq-toggle-btn {
+    background-color: var(--verde);
+    color: var(--claro);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(24,59,43,0.15);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .faq-toggle-btn:hover {
+    background-color: var(--verde-deep);
+    transform: translateY(-2px);
+  }
+  .faq-content-wrapper {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+  }
+  .faq-content-wrapper.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .faq-category-title {
+    font-size: 18px;
+    color: var(--verde);
+    margin: 32px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--linea);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .faq-category-title:first-child {
+    margin-top: 0;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-question {
+    padding: 18px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    transition: background-color 0.2s ease;
+  }
+  .faq-question:hover {
+    background-color: rgba(24,59,43,0.02);
+  }
+  .faq-question::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--verde);
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+  .faq-item.open .faq-question::after {
+    content: "-";
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--texto-suave);
+    background-color: var(--card);
+  }
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 16px 20px 20px 20px;
+    border-top: 1px solid var(--linea);
+  }
+
   /* ===== Footer ===== */
   footer{ background:var(--verde-deep); color:var(--claro); padding:64px 0 28px; }
   .footer-grid{
@@ -527,7 +634,7 @@
         <div class="tag">📲 CONTROL DE ACCESO</div>
         <div>
           <h4>Actualiza tus datos en la app Issy</h4>
-          <p>Estimado residente, le recordamos mantener actualizada la información de la app, Casa, Bloque, Nombre completo y numero de telefono.</p>
+          <p>Estimado residente, le recordamos mantener actualizada la información de la app, Casa, Bloque, Nombre completo.</p>
           <div style="margin-top:10px;">
             <a href="https://play.google.com/store/apps/details?id=com.issy.resident&pcampaignid=web_share" target="_blank" class="btn btn-dark btn-sm">Descargar App Issy</a>
           </div>
@@ -752,6 +859,82 @@
   </div>
 </section>
 
+<!-- Sección Preguntas Frecuentes (FAQ) -->
+<div class="faq-section" id="faq">
+  <div class="wrap">
+    <div class="faq-container">
+      <div class="faq-toggle-btn-wrap">
+        <button class="faq-toggle-btn" id="faqToggleBtn">Preguntas Frecuentes — Altos de Valencia</button>
+      </div>
+      
+      <div class="faq-content-wrapper" id="faqContent">
+        
+        <h3 class="faq-category-title">📱 Acceso y visitas</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">1. ¿Qué debe hacer mi visita al llegar a la residencial?</div>
+          <div class="faq-answer">Debe ingresar por el punto de control principal, detenerse en la caseta, bajar los vidrios y presentar su identificación y código de acceso.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">2. ¿Puede la seguridad revisar el vehículo de mi visita?</div>
+          <div class="faq-answer">Sí. El personal de seguridad puede realizar inspecciones de vehículos, cajuelas y compartimientos de carga al ingresar o salir.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">3. ¿Necesito autorización para sacar muebles o bienes de mi vivienda?</div>
+          <div class="faq-answer">Sí. Debes notificar previamente a la caseta vía WhatsApp y autorizar por escrito la salida de los bienes.</div>
+        </div>
+
+        <h3 class="faq-category-title">👷 Trabajadores, contratistas y mudanzas</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">4. ¿Quiero hacer una remodelación, qué debo tomar en cuenta?</div>
+          <div class="faq-answer">Los trabajos deben cumplirse dentro de los horarios permitidos: lunes a viernes de 7:00 a. m. a 5:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m. No se permite trabajar domingos ni feriados nacionales.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">5. ¿Puede ingresar un trabajador que no está registrado?</div>
+          <div class="faq-answer">No. Todo trabajador debe estar incluido en el padrón autorizado vigente.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">6. ¿Necesito autorización para una mudanza?</div>
+          <div class="faq-answer">Las mudanzas y el transporte de cargas grandes deben realizarse de lunes a viernes de 8:00 a. m. a 5:00 p. m. Los fines de semana y feriados requieren autorización escrita.</div>
+        </div>
+
+        <h3 class="faq-category-title">🔊 Ruido, convivencia y servicios</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">7. ¿Qué hago si un vecino está haciendo demasiado ruido?</div>
+          <div class="faq-answer">Si el ruido afecta la tranquilidad de tu vivienda, puedes reportar la situación a través de los canales oficiales de atención de la residencial.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">8. ¿Puedo colocar un anuncio, rótulo o publicidad en áreas comunes?</div>
+          <div class="faq-answer">No. No está permitida la colocación de anuncios o propaganda en calles, postes, aceras, portones u otras áreas comunes.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">9. ¿Quién se encarga del mantenimiento de las áreas verdes?</div>
+          <div class="faq-answer">El mantenimiento ordinario corresponde a Inmobiliaria del Norte (Grupo INNO). Si tienes problemas, comunícate con Grupo INNO al +504 8748-2833 o acude a su oficina administrativa en el Bloque A1, Etapa Altos de Valencia.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">10. ¿Cómo reporto problemas con el suministro, calidad o facturación del servicio de agua?</div>
+          <div class="faq-answer">Cualquier inconveniente relacionado con el suministro, la calidad, reclamos de facturación, precios o cobros del agua debe gestionarse directamente con Grupo INNO al +504 8748-2833.</div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">11. ¿Cómo pago mi recibo de agua?</div>
+          <div class="faq-answer">El pago se realiza mediante el portal de pagos de Ficohsa en su banca en línea.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -764,7 +947,6 @@
         <ul class="footer-links">
           <li class="channel">💬 <a href="https://wa.me/50492631045" target="_blank">WhatsApp Patronato</a></li>
           <li class="channel">✉️ <a href="mailto:patronatoaltosdevalencia@gmail.com">patronatoaltosdevalencia@gmail.com</a></li>
-          <li class="channel">🚨 <a href="tel:+50488018939">Garita de seguridad (+504 8801-8939)</a></li>
         </ul>
       </div>
       <div>
@@ -790,9 +972,10 @@
   </svg>
 </a>
 
-<!-- Script para el funcionamiento del menú desplegable responsivo -->
+<!-- Scripts para el menú responsivo y acordeón de FAQ -->
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    // Menú hamburguesa superior
     const toggleButton = document.querySelector('.menu-toggle');
     const menu = document.querySelector('nav.menu');
 
@@ -803,7 +986,6 @@
         toggleButton.textContent = isOpen ? 'Cerrar ✕' : 'Menú ≡';
       });
 
-      // Cierra automáticamente el menú al hacer clic en cualquier enlace (para una mejor experiencia en móviles)
       const menuLinks = menu.querySelectorAll('a');
       menuLinks.forEach(link => {
         link.addEventListener('click', () => {
@@ -812,6 +994,33 @@
         });
       });
     }
+
+    // Botón principal de Preguntas Frecuentes
+    const faqToggleBtn = document.getElementById('faqToggleBtn');
+    const faqContent = document.getElementById('faqContent');
+
+    if (faqToggleBtn && faqContent) {
+      faqToggleBtn.addEventListener('click', () => {
+        faqContent.classList.toggle('active');
+        const isExpanded = faqContent.classList.contains('active');
+        faqToggleBtn.textContent = isExpanded ? 'Ocultar Preguntas Frecuentes' : 'Preguntas Frecuentes — Altos de Valencia';
+      });
+    }
+
+    // Despliegue individual de las preguntas (Acordeón)
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        // Opcional: si deseas que solo una esté abierta a la vez, descomenta el siguiente bloque:
+        /*
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item) otherItem.classList.remove('open');
+        });
+        */
+        item.classList.toggle('open');
+      });
+    });
   });
 </script>
 
